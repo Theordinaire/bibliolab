@@ -1,0 +1,5 @@
+# Copier ce fichier en application-local.properties et remplacer les valeurs.
+# Ne jamais committer application-local.properties.
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/bibliolab
+SPRING_DATASOURCE_USERNAME=postgres
+SPRING_DATASOURCE_PASSWORD=<mot_de_passe>
