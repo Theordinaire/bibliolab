@@ -20,9 +20,11 @@ public class Book {
     @Column(name = "publication_year", nullable = false)
     private Integer publication_year;
 
-    @Column(name = "author_id",nullable = false)
-    private long author_id;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "author_id")
+    private Author author;
 
-    @Column(name = "theme_id",nullable = false)
-    private long theme_id;
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "theme_id")
+    private Theme theme;
 }
