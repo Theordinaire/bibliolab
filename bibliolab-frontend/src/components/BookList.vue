@@ -1,10 +1,18 @@
 <script setup>
-const books = [
-  { id: 1, title: 'Dune', publicationYear: 1965,
-    author: { id: 1, name: 'Frank Herbert' }, theme: { id: 1, name: 'Science-fiction' } },
-  { id: 2, title: 'Fondation', publicationYear: 1951,
-    author: { id: 2, name: 'Isaac Asimov' }, theme: { id: 1, name: 'Science-fiction' } },
-]
+import { ref, onMounted } from 'vue';
+
+const books = ref([]);
+
+onMounted(
+async () => {
+  try {
+    const response = await fetch('http://localhost:8080/api/books');
+    const data = await response.json();
+    books.value = data;
+  } catch (error) {
+    console.error('Erreur lors de la récupération des livres', error);
+  }
+});
 </script>
 
 <template>
@@ -15,7 +23,7 @@ const books = [
       <v-col v-for="book in books" :key="book.id" cols="12" sm="6" md="3">
         <v-card variant="outlined">
           <v-card-title>{{ book.title }}</v-card-title>
-          <v-card-subtitle>{{ book.author.name }} · {{ book.publicationYear }}</v-card-subtitle>
+          <v-card-subtitle>{{ book.author.name }} · {{ book.publication_year }}</v-card-subtitle>
           <v-card-text>
             <v-chip size="small">Thème : {{ book.theme.name }}</v-chip>
           </v-card-text>
