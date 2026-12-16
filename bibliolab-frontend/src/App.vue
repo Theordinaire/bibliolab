@@ -1,18 +1,12 @@
+<script setup>
+import BookList from './components/BookList.vue'
+</script>
+
 <template>
   <v-app>
+    <v-app-bar title="BiblioLab" flat border />
     <v-main>
-      <HelloWorld />
+      <BookList />
     </v-main>
-    <v-btn
-      class="ma-2"
-      icon="mdi-theme-light-dark"
-      location="top right"
-      position="absolute"
-      @click="$vuetify.theme.cycle()"
-    />
   </v-app>
 </template>
-
-<script setup>
-  import HelloWorld from '@/components/HelloWorld.vue'
-</script>
